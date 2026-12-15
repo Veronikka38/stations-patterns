@@ -45,4 +45,12 @@ class ReportPrinterTest {
         assertThrows(IllegalArgumentException.class,
                 () -> printer.print(stations, "xml"));
     }
+    @Test
+    void jsonFormat() {
+        String out = printer.print(stations, "json");
+        assertTrue(out.startsWith("["));
+        assertTrue(out.endsWith("]"));
+        assertTrue(out.contains("{\"name\":\"Гомель\",\"type\":\"PASSENGER\",\"tracks\":8}"));
+        assertTrue(out.contains("{\"name\":\"Жлобин\",\"type\":\"FREIGHT\",\"tracks\":12}"));
+    }
 }

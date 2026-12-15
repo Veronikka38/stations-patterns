@@ -17,6 +17,7 @@ public class ReportPrinter {
         formats.put("text", new TextFormat());
         formats.put("csv", new CsvFormat());
         formats.put("html", new HtmlFormat());
+        formats.put("json", new JsonFormat());
     }
 
     public String print(List<Station> stations, String format) {
